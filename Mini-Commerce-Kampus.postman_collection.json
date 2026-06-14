@@ -1,0 +1,371 @@
+{
+  "info": {
+    "_postman_id": "67557067-8e2d-4ea0-aa6b-41baa7e97ffa",
+    "name": "My Collection",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "55881901",
+    "_collection_link": "https://go.postman.co/collection/55881901-67557067-8e2d-4ea0-aa6b-41baa7e97ffa?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Catalog API",
+      "item": [
+        {
+          "name": "Get All Catalog",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:{{catalog_port}}/api/products",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "{{catalog_port}}",
+              "path": [
+                "api",
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create New Product",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"sku\": \"SKU003\",\r\n    \"name\": \"Buku\",\r\n    \"price\": 5000,\r\n    \"stock\": 100\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/products",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Product",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"sku\": \"SKU789\",\r\n    \"name\": \"Product 3\",\r\n    \"price\": 40.99\r\n}"
+            },
+            "url": {
+              "raw": "http://localhost:{{catalog_port}}/api/products/41f79307-35a2-4ac5-98e1-7a059e6a5c85",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "{{catalog_port}}",
+              "path": [
+                "api",
+                "products",
+                "41f79307-35a2-4ac5-98e1-7a059e6a5c85"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"sku\": \"SKU789\",\r\n    \"name\": \"Product 3\",\r\n    \"price\": 40.99\r\n}"
+            },
+            "url": {
+              "raw": "http://localhost:{{catalog_port}}/api/products/41f79307-35a2-4ac5-98e1-7a059e6a5c85",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "{{catalog_port}}",
+              "path": [
+                "api",
+                "products",
+                "41f79307-35a2-4ac5-98e1-7a059e6a5c85"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Stock",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"stock\": 100\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:{{catalog_port}}/api/products/844da7d5-f760-4013-bd46-c3f56bab8a00/stock",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "{{catalog_port}}",
+              "path": [
+                "api",
+                "products",
+                "844da7d5-f760-4013-bd46-c3f56bab8a00",
+                "stock"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Status",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"status\": \"Inactive\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:{{catalog_port}}/api/products/41f79307-35a2-4ac5-98e1-7a059e6a5c85/status",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "{{catalog_port}}",
+              "path": [
+                "api",
+                "products",
+                "41f79307-35a2-4ac5-98e1-7a059e6a5c85",
+                "status"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Increase Stock",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"stock\": 100\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:{{catalog_port}}/api/products/ed5baef2-af04-46a5-b9cf-906094e62017/stock/increase",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "{{catalog_port}}",
+              "path": [
+                "api",
+                "products",
+                "ed5baef2-af04-46a5-b9cf-906094e62017",
+                "stock",
+                "increase"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Decrease Stock",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"stock\": 10\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:{{catalog_port}}/api/products/ed5baef2-af04-46a5-b9cf-906094e62017/stock/decrease",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "{{catalog_port}}",
+              "path": [
+                "api",
+                "products",
+                "ed5baef2-af04-46a5-b9cf-906094e62017",
+                "stock",
+                "decrease"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Order API",
+      "item": [
+        {
+          "name": "Get All Orders",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:{{order_port}}/api/orders",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "{{order_port}}",
+              "path": [
+                "api",
+                "orders"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Order",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"customerName\": \"Shi\",\r\n  \"email\": \"shi@example.com\",\r\n  \"orderItems\": [\r\n    {\r\n      \"productId\": \"41f79307-35a2-4ac5-98e1-7a059e6a5c85\",\r\n      \"quantity\": 35\r\n    }\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:{{order_port}}/api/orders",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "{{order_port}}",
+              "path": [
+                "api",
+                "orders"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Order by ID",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"customerName\": \"Shi\",\r\n  \"email\": \"shi@example.com\",\r\n  \"orderItems\": [\r\n    {\r\n      \"productId\": \"59b56d44-42bf-4d4a-aa80-b898f1e8f168\",\r\n      \"quantity\": 3\r\n    }\r\n  ]\r\n}"
+            },
+            "url": {
+              "raw": "http://localhost:{{order_port}}/api/orders/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "{{order_port}}",
+              "path": [
+                "api",
+                "orders",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Pay Order",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:{{order_port}}/api/orders/1/pay",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "{{order_port}}",
+              "path": [
+                "api",
+                "orders",
+                "1",
+                "pay"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel Order",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:{{order_port}}/api/orders/2/cancel",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "{{order_port}}",
+              "path": [
+                "api",
+                "orders",
+                "2",
+                "cancel"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
